@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sunshine!</title>
+    <!-- Importing Cute Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&family=Indie+Flower&display=swap" rel="stylesheet">
+    <style>
+        /* --- THEME COLORS --- */
+        :root {
+            --primary: #ff7675; /* Soft Red */
+            --secondary: #fdcb6e; /* Sunshine Orange */
+            --accent: #74b9ff; /* Blue */
+            --bg-pattern: #fff0f3;
+            --card-bg: #ffffff;
+            --text-main: #2d3436;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-pattern);
+            background-image: 
+                linear-gradient(rgba(255, 118, 117, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 118, 117, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- CARD CONTAINER --- */
+        .card-container {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 400px;
+            min-height: 550px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #fff;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            color: #ff6b81;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--text-main);
+            font-size: 1.5rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* --- ICONS & EMOJIS --- */
+        .big-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* --- BUTTONS --- */
+        .btn-main {
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 10px 20px rgba(255, 107, 129, 0.3);
+            transition: transform 0.2s;
+            width: 80%;
+        }
+        .btn-main:hover { transform: scale(1.05); }
+
+        /* --- SCREENS --- */
+        .screen {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .active { display: flex; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- LETTER PAPER --- */
+        .paper-content {
+            background-image: repeating-linear-gradient(#fff, #fff 29px, #dcdde1 30px);
+            width: 100%;
+            padding: 20px;
+            text-align: left;
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.2rem;
+            line-height: 30px;
+            color: #2d3436;
+            max-height: 350px;
+            overflow-y: auto;
+            border-radius: 10px;
+            border: 1px solid #dfe6e9;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- CAKE ANIMATION --- */
+        .cake-container {
+            font-size: 8rem; 
+            position: relative; 
+            margin: 30px 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .cake-container:hover { transform: scale(1.05); }
+        
+        .flame {
+            position: absolute; 
+            top: -25px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            font-size: 3rem;
+            animation: flicker 0.5s infinite alternate;
+        }
+        @keyframes flicker {
+             from { opacity: 1; } to { opacity: 0.6; }
+        }
+
+        /* --- MUSIC BUTTON --- */
+        .music-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #dfe6e9;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card-container">
+        
+        <div class="music-toggle" onclick="toggleMusic()">🎵</div>
+
+        <!-- 1. WELCOME SCREEN -->
+        <div id="screen-1" class="screen active">
+            <div class="big-icon">☀️</div>
+            
+            <h1>Happy Birthday,<br>Sunshine!</h1>
+            <p>Today is all about celebrating the most amazing person in my world.</p>
+            <p>Here's the surprise for you...</p>
+
+            <button class="btn-main" onclick="nextScreen(2)">Start 🚀</button>
+        </div>
+
+        <!-- 2. ENVELOPE SCREEN -->
+        <div id="screen-2" class="screen">
+            <h2 style="color: #ff7675;">A Birthday Note 💌</h2>
+            <p style="font-size: 0.9rem;">From my heart to yours</p>
+            
+            <div style="font-size: 8rem; cursor: pointer; margin: 30px 0; color: #ff7675;" onclick="nextScreen(3)">
+                ✉️
+            </div>
+            
+            <p>Click to open...</p>
+        </div>
+
+        <!-- 3. THE LETTER -->
+        <div id="screen-3" class="screen">
+            <h2>My Heart 📝</h2>
+            <div class="paper-content">
+                <p><strong>To The Man I Want To Spend My Whole Life With,</strong></p>
+                <p>Happy Birthday Sunshine <333</p>
+                <p>I still remember the very first time we met, how slowly and steadily I fell in love with you, your smile, your eyes and your love for me & how everything happened unexpectedly.</p>
+                <p>We both didn't expect it, it was God who made it happen and brought us together.</p>
+                <p>I am beyond blessed & thankful that someone like you came into my life. Thank you for making me feel that I deserve to be loved.</p></p>
+                <p>I am beyond blessed & thankful that someone like you came into my life. Thank you for making me feel that I deserve to be loved.</p>
+                <p>You know baccha that now, I want to spend my every moment with you, now even a second without you feels eternity.</p>
+                <p>I promise to support you, protect you and your heart, and always be your best friend no matter what.</p>
+                <p>I will pick you up when you fall, wipe your tears when you cry, and always strive to be the reason for your smile.</p>
+                <p>I never knew this kind of love was possible, nor did I know I was capable of feeling it.</p>
+                <p>You made me believe, you made me feel, and you broke down a wall I had built so high. You’ve helped me find myself, and in you, I have found my world.</p>
+                <p>Being with you is not an option. Being with you is my priority. I will never stop loving you. You are the soul who saved me. You are exactly what I needed, and I want you by my side for the rest of my life.</p>
+                <p>I hope your birthday this year is better than your past ones, you deserve to have something good...</p>
+                <p><strong>LOVEEEEE YOUUUHHHH... <3</strong></p>
+                <p>- Yours Kaanu 🐰</p>
+            </div>
+            <button class="btn-main" onclick="nextScreen(4)">Make a Wish ✨</button>
+        </div>
+
+        <!-- 4. CAKE SCREEN -->
+        <div id="screen-4" class="screen">
+            <h1>It's Cake Time! 🎂</h1>
+            <p>Close your eyes and make a wish...</p>
+
+            <div class="cake-container" onclick="blowCandle()">
+                <div class="flame" id="flame">🔥</div>
+                <div>🎂</div>
+            </div>
+
+            <p style="font-style: italic; color: #b2bec3;" id="wish-msg">Tap the flame to blow it out!</p>
+            
+            <button id="wish-btn" class="btn-main" style="display:none;" onclick="nextScreen(5)">I've Made My Wish! 💫</button>
+        </div>
+
+        <!-- 5. FINAL LOVE SCREEN -->
+        <div id="screen-5" class="screen">
+            <div class="big-icon">❤️</div>
+            <h2>I Love You!</h2>
+            <p>Here's to another year of laughing together, growing together, and loving each other.</p>
+            <p>You are my favorite person.</p>
+            
+            <button class="btn-main" onclick="sendKisses()">Send Kisses 💋</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Music Logic
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            if(music.paused) music.play();
+            else music.pause();
+        }
+
+        // Screen Navigation
+        function nextScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + id).classList.add('active');
+            
+            if(id === 2) {
+                document.getElementById('bg-music').play().catch(() => {});
+            }
+        }
+
+        // Cake Logic
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            if(flame.style.display !== 'none') {
+                flame.style.display = 'none';
+                document.getElementById('wish-msg').innerText = "Yay! Happy Birthday! 🎉";
+                document.getElementById('wish-btn').style.display = 'inline-block';
+                spawnConfetti();
+            }
+        }
+
+        // Animations
+        function spawnConfetti() {
+            const colors = ['#ff7675', '#fdcb6e', '#74b9ff'];
+            for(let i=0; i<30; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '10px';
+                conf.style.height = '10px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.transition = 'top 3s linear';
+                conf.style.zIndex = '999';
+                document.body.appendChild(conf);
+                
+                // Animate
+                setTimeout(() => conf.style.top = '100vh', 10);
+                setTimeout(() => conf.remove(), 3000);
+            }
+        }
+
+        function sendKisses() {
+            for(let i=0; i<20; i++) {
+                setTimeout(() => {
+                    const kiss = document.createElement('div');
+                    kiss.innerText = '💋';
+                    kiss.style.position = 'fixed';
+                    kiss.style.left = Math.random() * 100 + 'vw';
+                    kiss.style.bottom = '-50px';
+                    kiss.style.fontSize = '2rem';
+                    kiss.style.transition = 'bottom 3s ease-in, opacity 3s';
+                    kiss.style.zIndex = 1000;
+                    document.body.appendChild(kiss);
+                    
+                    setTimeout(() => {
+                        kiss.style.bottom = '100vh';
+                        kiss.style.opacity = '0';
+                    }, 100);
+                    setTimeout(() => kiss.remove(), 3000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
